@@ -6,7 +6,7 @@ updates:
       interval: weekly
       day: monday
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       github-actions:
         patterns:
