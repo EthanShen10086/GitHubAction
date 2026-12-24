@@ -1,0 +1,27 @@
+# Environment files (keep the example template)
+.env
+.env.*
+!.env.example
+
+# Private keys, certificates and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+.netrc
+.npmrc
+credentials.json
+secrets.*
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
