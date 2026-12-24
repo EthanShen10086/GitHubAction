@@ -1,18 +1,42 @@
 name: GitHub Actions Demo
 run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
 on: [push]
+
+permissions:
+  contents: read
+
 jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
-      - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
-      - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
+      - name: Show trigger event
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: echo "🎉 The job was automatically triggered by a ${EVENT_NAME} event."
+      - name: Show runner OS
+        env:
+          RUNNER_OS: ${{ runner.os }}
+        run: echo "🐧 This job is now running on a ${RUNNER_OS} server hosted by GitHub!"
+      - name: Show branch and repository
+        env:
+          GIT_REF: ${{ github.ref }}
+          REPOSITORY: ${{ github.repository }}
+        run: echo "🔎 The name of your branch is ${GIT_REF} and your repository is ${REPOSITORY}."
       - name: Check out repository code
-        uses: actions/checkout@v3
-      - run: echo "💡 The ${{ github.repository }} repository has been cloned to the runner."
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Show clone location
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: echo "💡 The ${REPOSITORY} repository has been cloned to the runner."
       - run: echo "🖥️ The workflow is now ready to test your code on the runner."
       - name: List files in the repository
+        env:
+          WORKSPACE_DIR: ${{ github.workspace }}
         run: |
-          ls ${{ github.workspace }}
-      - run: echo "🍏 This job's status is ${{ job.status }}."
+          ls "$WORKSPACE_DIR"
+      - name: Show job status
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: echo "🍏 This job's status is ${JOB_STATUS}."
